@@ -22,7 +22,7 @@ phases:
       - aws --version
       - ACCOUNT_ID=279391565053
       - REGION=ap-south-1
-      - REPOSITORY=demo/myapp
+      - REPOSITORY=demo
       - aws ecr get-login-password --region $REGION | docker login --username AWS --password-stdin $ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com
       - pytest --html=pytest-report.html --self-contained-html
   build:
