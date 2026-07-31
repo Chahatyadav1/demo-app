@@ -27,3 +27,6 @@ def display():
             )
 
         time.sleep(1)
+if __name__ == "__main__":
+    logger.info("demoapp starting on :80")
+    app.run(host="0.0.0.0", port=80, debug=False)
