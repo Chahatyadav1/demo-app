@@ -4,7 +4,7 @@ import random
 import time
 app=Flask(__name__)
 logger = logging.getLogger(__name__)
-FORMAT = '%(asctime)s %(clientip)-15s %(levelname)s %(user)-8s %(message)s'
+FORMAT = '%(asctime)s %(levelname)s  %(message)s'
 logging.basicConfig(format=FORMAT)
 
 @app.route("/")
