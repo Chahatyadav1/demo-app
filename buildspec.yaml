@@ -40,4 +40,4 @@ phases:
     
 artifacts:
   files:
-    - pytest-report.xml
+    - pytest-report.html
