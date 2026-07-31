@@ -30,13 +30,13 @@ phases:
     on-failure: ABORT 
     commands:
       - docker build -t myapp .
-      - docker tag myapp:latest 279391565053.dkr.ecr.ap-south-1.amazonaws.com/demo/myapp:latest
+      - docker tag myapp:latest 279391565053.dkr.ecr.ap-south-1.amazonaws.com/demo:latest
     
   post_build:
     run-as: root
     on-failure: ABORT 
     commands:
-      - docker push 279391565053.dkr.ecr.ap-south-1.amazonaws.com/demo/myapp:latest
+      - docker push 279391565053.dkr.ecr.ap-south-1.amazonaws.com/demo:latest
     
 artifacts:
   files:
