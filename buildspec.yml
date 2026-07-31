@@ -1,0 +1,38 @@
+version: 0.2
+
+run-as: root
+proxy:
+  upload-artifacts: yes
+  logs: no 
+
+env:
+  shell: /bin/sh
+phases:
+  install:
+    run-as: root
+    on-failure: ABORT 
+    runtime-versions:
+      python: 3.12
+    commands:
+      - pip install -r requirement.txt
+  pre_build:
+    run-as: root
+    on-failure: ABORT 
+    commands:
+      - pytest --html=pytest-report.html --self-contained-html
+  build:
+    run-as: root
+    on-failure: ABORT 
+    commands:
+      - docker build -t myapp .
+      - docker tag myapp:latest 279391565053.dkr.ecr.ap-south-1.amazonaws.com/demo/myapp:latest
+    
+  post_build:
+    run-as: root
+    on-failure: ABORT 
+    commands:
+      - docker push 279391565053.dkr.ecr.ap-south-1.amazonaws.com/demo/myapp:latest
+    
+artifacts:
+  files:
+    - pytest-report.xml
