@@ -1,6 +1,6 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY requirements.txt .
+COPY requirement.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
 RUN groupadd -r iruser && useradd -r -g iruser -u 10001 iruser
